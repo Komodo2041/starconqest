@@ -1,11 +1,11 @@
 @extends('template')
 @section('content')
 
-<h3>Porgram Domino</h3>
+<h3>Obliczenia kosmiczne</h3>
 
 <div class="container">
    <a href="/fuel-1tona"><button type="button" class="btn btn-primary">1 tona paliwa możliwości</button></a>
-
+   <a href="/calcforce"><button type="button" class="btn btn-primary">Potrzebna siła do rozpędzania statku</button></a>
 </div>
 
 

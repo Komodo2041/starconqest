@@ -9,6 +9,7 @@ class MainController extends Controller
 {
 
     private $e = 2.718;
+    private $u235 = 8.2e13;
 
     public function list()
     {
@@ -41,5 +42,59 @@ class MainController extends Controller
             }
         }
         return view("fuel", ["sped1" =>  $sped1, "sped2" =>  $sped2, "calco" => []]);
+    }
+
+    public function calcforce(Request $request)
+    {
+        $sped1 = $request->input('sped1', 0);
+        $masa = $request->input('masa', 0);
+
+        $save =  $request->input('save');
+        if ($save) {
+
+            $validator = Validator::make($request->all(), [
+                'sped1' => 'required|int',
+                'masa' => 'required|int',
+            ]);
+
+            if ($validator->fails()) {
+                $validated = $validator->errors()->all();
+                return view("force", ["sped1" =>  $sped1, "masa" =>  $masa,  'errorforms' => implode(", ", $validated),  "calco" => []]);
+            } else {
+                $validated = $validator->validated();
+                $s =  $validated['sped1'] * 1000;
+                $m = $validated['masa'] * 1000;
+                $calco['res'] =  ($s * $s * $m) / 2;
+                $calco['res2'] = $this->scale($calco['res']);
+                $calco["res3"] = $calco['res'] / $this->u235;
+                $calco["res4"] = $this->scale2($calco['res3']);
+
+                return view("force", ["sped1" => $validated['sped1'], "masa" => $validated['masa'], "calco" => $calco]);
+            }
+        }
+        return view("force", ["sped1" =>  $sped1, "masa" =>  $masa, "calco" => []]);
+    }
+
+    private function scale($res)
+    {
+
+        $deby = ["", "k", "M", "G", "T", "P", "E", "Z", "Y", "R", "Q"];
+        $r = 0;
+        while ($res > 1000) {
+            $r++;
+            $res /= 1000;
+        }
+        return $res . " " . $deby[$r] . "J";
+    }
+
+    private function scale2($res)
+    {
+        if ($res < 0.001) {
+            return ($res * 1000) . " g";
+        }
+        if ($res > 1000) {
+            return ($res / 1000) . " t";
+        }
+        return $res . " kg";
     }
 }
