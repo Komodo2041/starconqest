@@ -10,6 +10,7 @@ class MainController extends Controller
 
     private $e = 2.718;
     private $u235 = 8.2e13;
+    private $c = 300000;
 
     public function list()
     {
@@ -96,5 +97,30 @@ class MainController extends Controller
             return ($res / 1000) . " t";
         }
         return $res . " kg";
+    }
+
+    public function relativity(Request $request)
+    {
+        $sped1 = $request->input('sped1', 0);
+
+        $save =  $request->input('save');
+        if ($save) {
+
+            $validator = Validator::make($request->all(), [
+                'sped1' => 'required|int',
+            ]);
+
+            if ($validator->fails()) {
+                $validated = $validator->errors()->all();
+                return view("relval", ["sped1" =>  $sped1,  'errorforms' => implode(", ", $validated),  "calco" => []]);
+            } else {
+                $validated = $validator->validated();
+                $s = $validated['sped1'];
+                $calco["res"] = 1 / (sqrt(1 - (pow($s, 2) / pow($this->c, 2))));
+
+                return view("relval", ["sped1" => $validated['sped1'],  "calco" => $calco]);
+            }
+        }
+        return view("relval", ["sped1" =>  $sped1,   "calco" => []]);
     }
 }
