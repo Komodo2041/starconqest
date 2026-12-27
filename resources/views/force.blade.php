@@ -2,8 +2,8 @@
 @section('content')
 
 <a href="/" class=" btn btn-primary"> Strona główna</button></a>
-<h3>Wyrzut 1 tony paliwa</h3>
-(BEZ EFEKTÓW RELATYWISTYCZNYCH)
+<h3>Potrzeby energetyczne</h3>
+(BEZ EFEKTÓW RELATYWISTYCZNYCH - te zwiekszają potrzebne paliwo)
 
 @if (isset($errorforms) && $errorforms != "")
 <div class="alert alert-danger" role="alert">
