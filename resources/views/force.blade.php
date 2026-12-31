@@ -35,8 +35,8 @@
     <h4>Masa</h4>
     {{$calco['res']}} J <br />
     {{$calco['res2']}} <br />
-    {{$calco['res3']}} kg <br />
-    {{$calco['res4']}} <br />
+    {{$calco['res3']}} kg (U235)<br />
+    {{$calco['res4']}} (U235)<br />
     @endif
 </div>
 
