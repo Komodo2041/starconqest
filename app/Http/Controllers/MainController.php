@@ -11,6 +11,7 @@ class MainController extends Controller
     private $e = 2.718;
     private $u235 = 8.2e13;
     private $c = 300000;
+    private $mtnt = 4.184e15;
 
     public function list()
     {
@@ -122,5 +123,42 @@ class MainController extends Controller
             }
         }
         return view("relval", ["sped1" =>  $sped1,   "calco" => []]);
+    }
+
+    public function metforce(Request $request)
+    {
+
+        $sped1 = $request->input('sped1', 0);
+        $promien = $request->input('promien', 0);
+        $calco = [];
+
+        $save =  $request->input('save');
+        if ($save) {
+
+            $validator = Validator::make($request->all(), [
+                'sped1' => 'required|int',
+                'promien' => 'required|int',
+            ]);
+
+            if ($validator->fails()) {
+                $validated = $validator->errors()->all();
+                return view("metforce", ["sped1" =>  $sped1, "promien" =>  $promien,  'errorforms' => implode(", ", $validated),  "calco" => []]);
+            } else {
+                $validated = $validator->validated();
+
+                $volume = $validated['promien'] * $validated['promien'] * $validated['promien'] * M_PI;
+                $volume = (4 * $volume) / 3;
+                $masa = (7.8 * $volume) / 1000; // metoryt żelazny
+                $calco['m'] = $this->scale2($masa);
+                $calco['e'] = ($validated['sped1'] * $validated['sped1'] * $masa) / 2;
+                $calco['e2'] =  $this->scale($calco['e']);
+                $calco["res"] = $calco['e'] / $this->u235;
+                $calco["res2"] = $this->scale2($calco['res']);
+                $calco["res3"] = $calco['e'] / $this->mtnt;
+
+                return view("metforce", ["sped1" => $validated['sped1'], "promien" => $validated['promien'], "calco" => $calco]);
+            }
+        }
+        return view("metforce", ["sped1" =>  $sped1, "promien" =>  $promien, "calco" => []]);
     }
 }
