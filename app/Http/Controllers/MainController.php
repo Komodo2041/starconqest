@@ -161,4 +161,10 @@ class MainController extends Controller
         }
         return view("metforce", ["sped1" =>  $sped1, "promien" =>  $promien, "calco" => []]);
     }
+
+    public function info($id)
+    {
+
+        return view("info", ["id" => $id]);
+    }
 }
